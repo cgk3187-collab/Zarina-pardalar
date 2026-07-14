@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zarina Pardalar | Haute Couture & Luxury Drapery</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="ChatGPT Image Jul 13, 2026, 09_01_33 PM.png" type="image/x-icon">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- BRAND DESIGN TOKENS --- */
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa8822;
+            --velvet-burgundy: #3d0c11;
+            --burgundy-bright: #63141d;
+            --champagne: #f7e7ce;
+            --pearl-white: #fcfbfa;
+            --royal-black: #070707;
+            --onyx: #121212;
+            --silk-beige: #e6dfd4;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(212, 175, 55, 0.15);
+            --shadow-premium: 0 15px 35px rgba(0, 0, 0, 0.6);
+            --shadow-gold: 0 0 25px rgba(212, 175, 55, 0.25);
+            
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --font-accent: 'Playfair Display', serif;
+            
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- GLOBAL RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--royal-black);
+            color: var(--pearl-white);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Scrollbar customization */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--royal-black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        /* Common Layout Utilities */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 4rem;
+        }
+
+        .section-padding {
+            padding: 12rem 0;
+            position: relative;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Custom glow text helper */
+        .glow-text {
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- BACKGROUND FLOATING SPARKS (PURE CSS ANIMATION) --- */
+        .floating-sparkles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold-light);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-up 12s infinite linear;
+        }
+
+        .sparkle:nth-child(1) { left: 10%; top: 80%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { left: 30%; top: 90%; animation-delay: 2s; animation-duration: 15s; }
+        .sparkle:nth-child(3) { left: 50%; top: 85%; animation-delay: 4s; }
+        .sparkle:nth-child(4) { left: 70%; top: 75%; animation-delay: 1s; animation-duration: 18s; }
+        .sparkle:nth-child(5) { left: 90%; top: 95%; animation-delay: 5s; }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+        }
+
+        /* --- DYNAMIC CUSTOM CURSOR HARMONY VIA CSS TARGETS --- */
+        /* To create a custom ambient cursor feel, we style interactive cards with custom hover triggers */
+
+        /* --- NAVIGATION BAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(7, 7, 7, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.5rem 0;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo-main {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--gold);
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--silk-beige);
+            margin-top: 0.3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 4rem;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--pearl-white);
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-cta {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.8rem 2.2rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .nav-cta::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--gold);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-cta:hover {
+            color: var(--royal-black);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .nav-cta:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(7,7,7,0.92) 0%, rgba(61,12,17,0.3) 100%), 
+                        url('https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2000') center/cover;
+            z-index: -1;
+            transform: scale(1.05);
+            animation: panZoom 30s infinite alternate;
+        }
+
+        @keyframes panZoom {
+            0% { transform: scale(1.05) translate(0, 0); }
+            100% { transform: scale(1.15) translate(-1%, -1%); }
+        }
+
+        .hero-content {
+            z-index: 10;
+            text-align: center;
+            max-width: 1000px;
+            padding: 0 2rem;
+        }
+
+        .hero-kicker {
+            font-size: 1rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(3.5rem, 8vw, 8rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: 2px;
+            margin-bottom: 2.5rem;
+            color: var(--pearl-white);
+            opacity: 0;
+            transform: translateY(40px);
+            animation: revealUp 1.5s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--champagne) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-family: var(--font-accent);
+            font-style: italic;
+            font-size: clamp(1.2rem, 3.5vw, 2.4rem);
+            color: var(--silk-beige);
+            margin-bottom: 5rem;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: revealUp 1.8s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes revealUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-actions {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: revealUp 2s 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-btn {
+            background: var(--gold);
+            color: var(--royal-black);
+            padding: 1.2rem 3.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.45);
+        }
+
+        .scroll-down-btn {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--silk-beige);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .scroll-down-btn:hover {
+            opacity: 1;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 50%;
+            background: var(--gold);
+            animation: lineAnim 2s infinite ease-in-out;
+        }
+
+        @keyframes lineAnim {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(200%); }
+        }
+
+        /* --- PREVIEW GRID SECTION (GALLERY CHIC) --- */
+        .exclusive-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 3rem;
+        }
+
+        .grid-left {
+            grid-column: span 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .grid-right {
+            grid-column: span 7;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .section-tag {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .section-h2 {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+
+        .section-h2 span {
+            font-family: var(--font-accent);
+            font-style: italic;
+            font-weight: 400;
+            color: var(--soft-rose);
+        }
+
+        .grid-desc {
+            font-size: 1.1rem;
+            color: var(--silk-beige);
+            margin-bottom: 4rem;
+        }
+
+        /* Luxury Cards layout */
+        .luxury-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: var(--transition-smooth);
+            height: 580px;
+        }
+
+        .luxury-card-inner {
+            height: 100%;
+            position: relative;
+            transform: translateZ(20px);
+        }
+
+        .luxury-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Shinning Hover Effect */
+        .luxury-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transform: skewX(-25deg);
+            z-index: 2;
+            transition: 0.75s;
+        }
+
+        .luxury-card:hover::before {
+            left: 150%;
+        }
+
+        .luxury-card:hover {
+            transform: translateY(-10px) rotateY(2deg);
+            box-shadow: var(--shadow-premium), var(--shadow-gold);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .luxury-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .card-details {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 3rem;
+            background: linear-gradient(to top, rgba(7,7,7,0.95) 20%, transparent 100%);
+            z-index: 3;
+            transform: translateZ(30px);
+            transition: var(--transition-smooth);
+        }
+
+        .card-details h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-details p {
+            font-size: 0.95rem;
+            color: var(--silk-beige);
+        }
+
+        .card-details .price-tag {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--pearl-white);
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        /* Offset positioning for asymmetric grid design */
+        .grid-right .luxury-card:nth-child(2) {
+            margin-top: 5rem;
+        }
+
+        /* --- EXCLUSIVE COLLECTIONS (DRESSES & CURTAINS) --- */
+        .collection-section {
+            background-color: var(--onyx);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+        }
+
+        /* --- TESTIMONIALS (HAUTE REVIEW) --- */
+        .testimonials {
+            background: linear-gradient(to bottom, var(--royal-black) 0%, var(--velvet-burgundy) 100%);
+        }
+
+        .review-box {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 5rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 30px;
+            position: relative;
+        }
+
+        .review-box::after {
+            content: "\f10d";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            top: 2rem;
+            left: 3rem;
+            font-size: 5rem;
+            color: rgba(212, 175, 55, 0.08);
+        }
+
+        .review-quote {
+            font-family: var(--font-accent);
+            font-style: italic;
+            font-size: 1.8rem;
+            color: var(--champagne);
+            line-height: 1.6;
+            margin-bottom: 3rem;
+        }
+
+        .review-author {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: var(--gold);
+        }
+
+        .review-author span {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: var(--silk-beige);
+            display: block;
+            margin-top: 0.3rem;
+        }
+
+        /* --- STATISTICS (METRICS OF GLORY) --- */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .metric-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .metric-num {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--silk-beige);
+        }
+
+        /* --- PARTNERS TICKER (CSS ONLY SLIDE LOOP) --- */
+        .partners-wrap {
+            overflow: hidden;
+            width: 100%;
+            background: rgba(0,0,0,0.4);
+            padding: 3rem 0;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .partners-slider {
+            display: flex;
+            width: 200%;
+            animation: scroll-partners 25s linear infinite;
+        }
+
+        .partners-slide {
+            display: flex;
+            justify-content: space-around;
+            width: 50%;
+            align-items: center;
+        }
+
+        .partner-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--silk-beige);
+            opacity: 0.4;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+        }
+
+        .partner-logo:hover {
+            opacity: 1;
+            color: var(--gold);
+            transform: scale(1.1);
+        }
+
+        @keyframes scroll-partners {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: #030303;
+            border-top: 1px solid var(--glass-border);
+            padding: 8rem 0 3rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 5rem;
+            margin-bottom: 5rem;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            color: var(--silk-beige);
+            max-width: 350px;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-socials a {
+            width: 45px;
+            height: 45px;
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--silk-beige);
+            transition: var(--transition-smooth);
+        }
+
+        .footer-socials a:hover {
+            background: var(--gold);
+            color: var(--royal-black);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--silk-beige);
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 3rem;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE OPTIMIZATIONS --- */
+        @media (max-width: 1200px) {
+            .exclusive-grid {
+                grid-template-columns: 1fr;
+            }
+            .grid-left {
+                grid-column: span 1;
+                text-align: center;
+                margin-bottom: 5rem;
+            }
+            .grid-right {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .showcase-grid {
+                grid-template-columns: 1fr;
+                gap: 5rem;
+            }
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 2rem;
+            }
+            .navbar .nav-links {
+                display: none;
+            }
+            .hero-title {
+                font-size: 3rem;
+            }
+            .grid-right {
+                grid-template-columns: 1fr;
+            }
+            .grid-right .luxury-card:nth-child(2) {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND SPARKLES TIGHT COUTURE ATMOSPHERE -->
+    <div class="floating-sparkles">
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+        <div class="sparkle"></div>
+    </div>
+
+    <!-- LUXURY HEADER / NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo-wrap">
+                <h1 class="logo-main">Zarina</h1>
+                <span class="logo-sub"></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">Hikoya</a></li>
+                <li><a href="#dresses">Liboslar</a></li>
+                <li><a href="#curtains">Pardalar</a></li>
+                <li><a href="#testimonials">Mijozlar</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">Bog'lanish</a>
+        </div>
+    </nav>
+
+    <!-- FULLSCREEN HERO SECTION -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-kicker">Nafosat va San'at Maskani</p>
+            <h1 class="hero-title">Zarina <span>Pardalar</span></h1>
+            <p class="hero-desc">Bu shunchaki tikuv emas. Bu mehr, sabr va qalb bilan yaratilgan san'at.</p>
+            <div class="hero-actions">
+                <a href="#dresses" class="hero-btn">Kolleksiyani ko'rish</a>
+            </div>
+        </div>
+        <a href="#about" class="scroll-down-btn">
+            <span>Pastga</span>
+            <div class="scroll-line"></div>
+        </a>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="exclusive-grid">
+                <div class="grid-left">
+                    <span class="section-tag">Biz Haqimizda</span>
+                    <h2 class="section-h2">Yillar davomida orttirilgan <span>mehr va tajriba</span></h2>
+                    <p class="grid-desc">Zarina Pardalar shunchaki tikuvchilik emas, bu butun bir san'at. Bizning usta yillar davomida orttirgan tajribasi bilan xonadoningizga fayz olib kiruvchi pardalar va sizni malikalardek his qildiruvchi liboslar yaratadi.</p>
+                </div>
+                <div class="grid-right">
+                    <!-- Elegant Image Card 1 -->
+                    <div class="luxury-card">
+                        <div class="luxury-card-inner">
+                            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800" alt="Silk Dress">
+                            <div class="card-details">
+                                <h3>Nafis Oqshom Liboslari</h3>
+                                <p>Sizning go'zalligingizni ochib beruvchi bejirim fasonlar.</p>
+                                <span class="price-tag">4 500 000 UZS dan</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Elegant Image Card 2 -->
+                    <div class="luxury-card">
+                        <div class="luxury-card-inner">
+                            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=800" alt="Luxury Curtain">
+                            <div class="card-details">
+                                <h3>Hashamatli Pardalar</h3>
+                                <p>Xonadoningizga o'zgacha ko'rk va fayz bag'ishlovchi draperiyalar.</p>
+                                <span class="price-tag">6 000 000 UZS dan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXCLUSIVE COLLECTIONS: LUSTROUS DRESSES -->
+    <section class="section-padding collection-section" id="dresses">
+        <div class="container">
+            <div class="section-title-wrap text-center">
+                <span class="section-tag">Haute Couture</span>
+                <h2 class="section-h2">Betakror <span>Liboslar</span></h2>
+                <p class="section-subtitle-bottom">Sizning eng chiroyli kunlaringiz uchun, eng sara ipak va baxmal matolardan tayyorlangan liboslar.</p>
+            </div>
+            
+            <div class="showcase-grid">
+                <!-- Dress Card 1 -->
+                <div class="luxury-card">
+                    <div class="luxury-card-inner">
+                        <img src="https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?q=80&w=800" alt="Silk beige dress">
+                        <div class="card-details">
+                            <h3>Baxmal Oqshom Libosi</h3>
+                            <p>Premium matolar va bejirim tikuv.</p>
+                            <span class="price-tag">3 200 000 UZS</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Dress Card 2 -->
+                <div class="luxury-card">
+                    <div class="luxury-card-inner">
+                        <img src="https://images.unsplash.com/photo-1515347619152-1bf60528258e?q=80&w=800" alt="Elegant satin gown">
+                        <div class="card-details">
+                            <h3>Kelinchak Libosi</h3>
+                            <p>Orzuyingizdagi oqshom ko'ylagi.</p>
+                            <span class="price-tag">8 500 000 UZS</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Dress Card 3 -->
+                <div class="luxury-card">
+                    <div class="luxury-card-inner">
+                        <img src="https://images.unsplash.com/photo-1596783074918-c84cb06531ca?q=80&w=800" alt="Beige luxury dress">
+                        <div class="card-details">
+                            <h3>Modern Atlas Libos</h3>
+                            <p>Milliy an'analar zamonaviy uslubda.</p>
+                            <span class="price-tag">2 900 000 UZS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXCLUSIVE COLLECTIONS: LUXURY CURTAINS -->
+    <section class="section-padding" id="curtains">
+        <div class="container">
+            <div class="section-title-wrap text-center">
+                <span class="section-tag">Drapery Art</span>
+                <h2 class="section-h2">Hashamatli <span>Pardalar</span></h2>
+                <p class="section-subtitle-bottom">Premium darajadagi uylar va zallar uchun mo'ljallangan maxsus fasonli parda kolleksiyalari.</p>
+            </div>
+            
+            <div class="showcase-grid">
+                <!-- Curtain Card 1 -->
+                <div class="luxury-card">
+                    <div class="luxury-card-inner">
+                        <img src="https://images.unsplash.com/photo-1588054884242-4f3da393a54b?q=80&w=800" alt="Classic red curtain">
+                        <div class="card-details">
+                            <h3>Baxmal Klassik Parda</h3>
+                            <p>Shinamlik va issiqlik baxsh etuvchi dizayn.</p>
+                            <span class="price-tag">5 400 000 UZS</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Curtain Card 2 -->
+                <div class="luxury-card">
+                    <div class="luxury-card-inner">
+                        <img src="https://plus.unsplash.com/premium_photo-1678812674403-f39b1a5127f8?q=80&w=800" alt="Golden curtain decoration">
+                        <div class="card-details">
+                            <h3>Royal Royal Parda</h3>
+                            <p>Sizning uyingizga hashamat olib kiradi.</p>
+                            <span class="price-tag">7 800 000 UZS</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Curtain Card 3 -->
+                <div class="luxury-card">
+                    <div class="luxury-card-inner">
+                        <a href="558956s595sas9a.html"><img src="5375399923592925628_121.jpg" alt="Modern room setup"></a>
+                        <div class="card-details">
+                            <h3>Minimalist Premium Parda</h3>
+                            <p>Zamonaviy interyerlar uchun eng mukammal tanlov.</p>
+                            <span class="price-tag">4 900 000 UZS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METRICS OF GLORY (STATISTICS) -->
+    <section class="section-padding collection-section">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-num">84+</span>
+                    <span class="metric-label">Yillik Tajriba</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-num">108+</span>
+                    <span class="metric-label">Tikilgan Liboslar</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-num">95+</span>
+                    <span class="metric-label">Mamnun Mijozlar</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-num">100%</span>
+                    <span class="metric-label">Kafolatlangan Sifat</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HAUTE TESTIMONIALS -->
+    <section class="section-padding testimonials" id="testimonials">
+        <div class="container text-center">
+            <span class="section-tag">Mijozlarimiz fikrlari</span>
+            <h2 class="section-h2">San'atimizga bo'lgan <span>ishonch</span></h2>
+            
+            <div class="review-box mt-5">
+                <p class="review-quote">"Liboslarimni aynan men orzu qilgandek tikib berishdi. Sifatiga gap yo'q. Har bir detalda mehr va ko'p yillik tajriba sezilib turadi. Rahmat!"</p>
+                <div class="review-author">
+                    Malika Ahmedova
+                    <span>Doimiy mijoz</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERS TICKER -->
+    <div class="partners-wrap">
+        <div class="partners-slider">
+            <div class="partners-slide">
+                <span class="partner-logo">Haute Couture</span>
+                <span class="partner-logo">Silk House</span>
+                <span class="partner-logo">Velvet Group</span>
+                <span class="partner-logo">Royal Fabric</span>
+            </div>
+            <div class="partners-slide">
+                <span class="partner-logo">Haute Couture</span>
+                <span class="partner-logo">Silk House</span>
+                <span class="partner-logo">Velvet Group</span>
+                <span class="partner-logo">Royal Fabric</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <section class="section-padding" id="contact" style="background-color: var(--onyx);">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto; background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 4rem; border-radius: 30px;">
+                <div class="text-center" style="margin-bottom: 3rem;">
+                    <span class="section-tag">Buyurtma berish</span>
+                    <h2 class="section-h2" style="font-size: 2.8rem; margin-bottom: 0.5rem;">Siz bilan <span>aloqada</span></h2>
+                    <p style="color: var(--silk-beige);">Savollaringiz bormi? Ma'lumotlaringizni qoldiring, biz siz bilan bog'lanamiz.</p>
+                </div>
+                
+                <form action="#" style="display: flex; flex-direction: column; gap: 2rem;">
+                    <div style="display: flex; gap: 2rem;">
+                        <div style="flex: 1; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;">Ismingiz</label>
+                            <input type="text" required style="background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); padding: 1rem; color: #fff; border-radius: 8px; outline: none; transition: var(--transition-smooth);">
+                        </div>
+                        <div style="flex: 1; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;">Telefon raqam</label>
+                            <input type="tel" placeholder="+998" required style="background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); padding: 1rem; color: #fff; border-radius: 8px; outline: none; transition: var(--transition-smooth);">
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <label style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;">Qo'shimcha istaklar</label>
+                        <textarea rows="4" style="background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); padding: 1rem; color: #fff; border-radius: 8px; outline: none; transition: var(--transition-smooth);"></textarea>
+                    </div>
+                    <button type="submit" class="hero-btn" style="width: 100%;">Xabar yuborish</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Zarina Pardalar</h3>
+                    <p>Zarina Pardalari ajoyib ko'p yillik mehnatlari va beqiyos san'at asarlarini ulug'lash maqsadida tayyorlandi.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Kolleksiyalar</h4>
+                    <ul class="footer-links">
+                        <li><a href="#dresses">Nafis Liboslar</a></li>
+                        <li><a href="#curtains">Hashamatli Pardalar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Bog'lanish</h4>
+                    <p style="color: var(--silk-beige); margin-bottom: 1rem;">O'zbekiston bo'ylab buyurtmalar qabul qilinadi.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Zarina Pardalar. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
